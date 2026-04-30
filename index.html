@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Spectator Within   Pitch Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blood: #8B0000;
+    --deep-blood: #3D0000;
+    --midnight: #050508;
+    --void: #0A0A12;
+    --fog: #C8C0B8;
+    --ash: #6B6068;
+    --veil: #1A1020;
+    --accent: #C4A882;
+    --pale: #E8DDD4;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--midnight); color: var(--fog); font-family: 'Cormorant Garamond', serif; overflow-x: hidden; cursor: none; }
+
+  /* GLOBAL WATCHING EYES — fixed layer behind all content */
+  #globalEyes {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 0;
+    overflow: hidden;
+  }
+  .g-eye {
+    position: absolute;
+    opacity: 0;
+    animation: gEyeBlink linear infinite;
+  }
+  @keyframes gEyeBlink {
+    0%,100%  { opacity: 0; }
+    10%, 90% { opacity: var(--geo); }
+    45%, 55% { opacity: 0; }
+  }
+
+  .cursor { position: fixed; width: 8px; height: 8px; background: var(--blood); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: width .2s, height .2s; mix-blend-mode: screen; }
+  .cursor-ring { position: fixed; width: 32px; height: 32px; border: 1px solid rgba(139,0,0,0.4); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: all .15s; }
+  body::before { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); background-size:200px; opacity:.15; pointer-events:none; z-index:1; }
+  #progress-bar { position:fixed; top:0; left:0; height:2px; background:linear-gradient(90deg,var(--deep-blood),var(--blood),var(--accent)); z-index:100; width:0%; transition:width .1s; }
+
+  nav { position:fixed; right:2rem; top:50%; transform:translateY(-50%); z-index:50; display:flex; flex-direction:column; gap:1rem; }
+  .nav-dot { width:6px; height:6px; border-radius:50%; background:var(--ash); cursor:pointer; transition:all .3s; position:relative; }
+  .nav-dot::after { content:attr(data-label); position:absolute; right:16px; top:50%; transform:translateY(-50%); font-family:'Space Mono',monospace; font-size:.6rem; color:var(--ash); white-space:nowrap; opacity:0; transition:opacity .3s; letter-spacing:.1em; text-transform:uppercase; }
+  .nav-dot:hover::after, .nav-dot.active::after { opacity:1; }
+  .nav-dot.active { background:var(--blood); transform:scale(1.5); }
+  .nav-dot:hover { background:var(--accent); }
+
+  section { min-height:100vh; display:flex; align-items:center; justify-content:center; position:relative; padding:5rem 10rem; }
+
+  /* HERO */
+  #hero { flex-direction:column; text-align:center; background:radial-gradient(ellipse at 50% 30%,rgba(61,0,0,0.4) 0%,var(--midnight) 70%); }
+  .eye-container { position:relative; width:120px; height:120px; margin:0 auto 3rem; }
+  .eye-outer { width:120px; height:60px; border-radius:0 0 60px 60px; border:1px solid rgba(139,0,0,0.5); position:absolute; bottom:0; left:0; overflow:hidden; animation:eyeBlink 6s ease-in-out infinite; }
+  .eye-inner { width:40px; height:40px; background:radial-gradient(circle,var(--blood) 30%,var(--deep-blood) 70%); border-radius:50%; position:absolute; bottom:10px; left:50%; transform:translateX(-50%); animation:eyeMove 8s ease-in-out infinite; }
+  .eye-inner::after { content:''; width:12px; height:12px; background:var(--midnight); border-radius:50%; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); }
+  .eye-lid { width:120px; height:60px; background:var(--midnight); position:absolute; top:0; left:0; border-radius:60px 60px 0 0; border:1px solid rgba(139,0,0,0.3); }
+  @keyframes eyeBlink { 0%,40%,100%{transform:scaleY(1)} 45%{transform:scaleY(0.05)} 50%{transform:scaleY(1)} }
+  @keyframes eyeMove { 0%,100%{transform:translateX(-50%)} 25%{transform:translateX(-70%)} 75%{transform:translateX(-30%)} }
+  .hero-title { font-family:'Cormorant Garamond',serif; font-size:clamp(3rem,8vw,7rem); font-weight:300; letter-spacing:.05em; line-height:1; color:var(--pale); position:relative; animation:fadeUp 1.2s ease forwards; opacity:0; animation-delay:.3s; }
+  .hero-title em { display:block; font-style:italic; font-size:.55em; color:var(--accent); letter-spacing:.3em; text-transform:uppercase; font-weight:300; margin-bottom:.2em; }
+  .glitch { position:relative; }
+  .glitch::before,.glitch::after { content:attr(data-text); position:absolute; top:0; left:0; width:100%; clip-path:polygon(0 0,100% 0,100% 45%,0 45%); }
+  .glitch::before { animation:glitch1 4s infinite; color:rgba(255,34,51,0.4); }
+  .glitch::after { clip-path:polygon(0 55%,100% 55%,100% 100%,0 100%); animation:glitch2 4s infinite; color:rgba(196,168,130,0.3); }
+  @keyframes glitch1 { 0%,90%,100%{transform:none;opacity:0} 92%{transform:translateX(-3px);opacity:1} 94%{transform:translateX(3px);opacity:1} 96%{transform:none;opacity:0} }
+  @keyframes glitch2 { 0%,88%,100%{transform:none;opacity:0} 91%{transform:translateX(3px);opacity:1} 93%{transform:translateX(-2px);opacity:1} 95%{transform:none;opacity:0} }
+  .hero-sub { font-family:'Space Mono',monospace; font-size:1rem; letter-spacing:.4em; text-transform:uppercase; color:var(--ash); margin-top:2rem; animation:fadeUp 1.2s ease forwards; opacity:0; animation-delay:.7s; }
+  .hero-meta { display:flex; gap:3rem; margin-top:3rem; justify-content:center; animation:fadeUp 1.2s ease forwards; opacity:0; animation-delay:1s; }
+  .meta-item { text-align:center; }
+  .meta-label { font-family:'Space Mono',monospace; font-size:.95rem; letter-spacing:.3em; text-transform:uppercase; color:var(--ash); display:block; margin-bottom:.3rem; }
+  .meta-value { font-size:1.4rem; color:var(--accent); font-style:italic; }
+  .scroll-cue { position:absolute; bottom:2rem; left:50%; transform:translateX(-50%); font-family:'Space Mono',monospace; font-size:.6rem; letter-spacing:.3em; color:var(--ash); text-transform:uppercase; animation:pulse 2s ease-in-out infinite; }
+  .scroll-cue::after { content:''; display:block; width:1px; height:40px; background:linear-gradient(to bottom,var(--ash),transparent); margin:.5rem auto 0; }
+  @keyframes pulse { 0%,100%{opacity:.4} 50%{opacity:1} }
+
+  /* SECTION LABEL */
+  .section-label { font-family:'Space Mono',monospace; font-size:1.3rem; letter-spacing:.5em; text-transform:uppercase; color:var(--blood); font-weight:700; margin-bottom:2rem; position:relative; }
+  .section-label::after { content:''; display:inline-block; width:40px; height:1px; background:var(--blood); margin-left:1rem; vertical-align:middle; }
+
+  /* LOGLINE */
+  #logline {
+    background: var(--midnight);
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+  #logline::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 10% 50%, rgba(139,0,0,0.2) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 70% at 90% 20%, rgba(61,0,0,0.15) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 40% at 50% 90%, rgba(196,168,130,0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .logline-particles { position:absolute; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
+  .lp { position:absolute; border-radius:50%; background:rgba(139,0,0,0.5); animation:floatUp linear infinite; }
+  @keyframes floatUp {
+    0%   { transform:translateY(0) scale(1); opacity:0; }
+    10%  { opacity:0.8; }
+    90%  { opacity:0.2; }
+    100% { transform:translateY(-110vh) scale(0.2); opacity:0; }
+  }
+  .logline-scan {
+    position: absolute;
+    left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, rgba(139,0,0,0.4) 40%, rgba(196,168,130,0.3) 50%, rgba(139,0,0,0.4) 60%, transparent 100%);
+    animation: scanLine 6s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 2;
+  }
+  @keyframes scanLine {
+    0%   { top: 0%; opacity:0; }
+    5%   { opacity:1; }
+    95%  { opacity:0.6; }
+    100% { top: 100%; opacity:0; }
+  }
+  .logline-grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(139,0,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139,0,0,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .logline-content {
+    position: relative;
+    z-index: 3;
+    max-width: 950px;
+  }
+  .logline-eyeline {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+  }
+  .logline-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--blood);
+    font-weight: 700;
+  }
+  .logline-tag-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(139,0,0,0.6), transparent);
+  }
+  .logline-text {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--pale);
+    position: relative;
+  }
+  .logline-text::before {
+    content: '"';
+    font-size: 14rem;
+    color: rgba(139,0,0,0.06);
+    position: absolute;
+    top: -4rem; left: -4rem;
+    font-family: 'Cormorant Garamond', serif;
+    line-height: 1;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .logline-highlight { color:var(--accent); font-style:italic; }
+  .logline-bottom {
+    margin-top: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  .logline-counter {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(139,0,0,0.5);
+    letter-spacing: 0.3em;
+  }
+  .logline-redact {
+    display: inline-block;
+    background: rgba(139,0,0,0.15);
+    border: 1px solid rgba(139,0,0,0.25);
+    padding: 0.15em 0.5em;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--blood);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: redactPulse 3s ease-in-out infinite;
+  }
+  @keyframes redactPulse {
+    0%,100% { opacity:0.5; border-color:rgba(139,0,0,0.25); }
+    50%      { opacity:1;   border-color:rgba(139,0,0,0.7); box-shadow:0 0 12px rgba(139,0,0,0.2); }
+  }
+
+  /* ENGINE */
+  #engine {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--midnight);
+    overflow: hidden;
+    position: relative;
+    min-height: 100vh;
+  }
+  .eng-bg {
+    position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 50%, rgba(139,0,0,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 30% 40% at 15% 80%, rgba(61,0,0,0.1) 0%, transparent 60%);
+  }
+  /* floating word fragments */
+  .eng-fragments {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden;
+  }
+  .eng-frag {
+    position: absolute;
+    font-family: 'Space Mono', monospace;
+    font-size: 1.1rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(139,0,0,0.35);
+    opacity: 0;
+    animation: fragDrift linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes fragDrift {
+    0%   { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+    15%  { opacity: 1; }
+    85%  { opacity: 0.6; }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--dr)); }
+  }
+  /* main content */
+  .eng-content {
+    position: relative; z-index: 5;
+    display: flex; flex-direction: column;
+    align-items: flex-start;
+    max-width: 900px; width: 100%;
+    gap: 0;
+  }
+  .eng-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    color: var(--pale);
+    line-height: 1.4;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .eng-line.show { opacity: 1; transform: translateY(0); }
+  .eng-line-1 { font-size: clamp(2rem, 3.5vw, 3.2rem); padding-bottom: 0.4rem; }
+  .eng-line-2 { font-size: clamp(2rem, 3.5vw, 3.2rem); color: var(--accent); font-style: italic; padding-bottom: 2rem; }
+  /* countdown timer */
+  .eng-timer {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    color: var(--blood);
+    letter-spacing: 0.1em;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+  .eng-timer.show { opacity: 1; }
+  .eng-timer::before {
+    content: 'TIME REMAINING';
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    color: rgba(139,0,0,0.6);
+    margin-bottom: 0.3rem;
+  }
+  .eng-timer-pulse {
+    display: inline-block;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--blood);
+    margin-right: 1rem;
+    vertical-align: middle;
+    animation: timerPulse 1s ease-in-out infinite;
+  }
+  @keyframes timerPulse {
+    0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(139,0,0,0.6); }
+    50%      { opacity: 0.5; box-shadow: 0 0 0 8px rgba(139,0,0,0); }
+  }
+  .eng-line-3 { font-size: clamp(1.4rem, 2.2vw, 2rem); color: var(--fog); padding-bottom: 0.3rem; }
+  .eng-line-4 { font-size: clamp(1.4rem, 2.2vw, 2rem); color: var(--fog); padding-bottom: 0.3rem; }
+  .eng-line-5 { font-size: clamp(1.4rem, 2.2vw, 2rem); color: var(--fog); padding-bottom: 2.5rem; }
+  .eng-line-6 {
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    color: var(--pale);
+    font-style: italic;
+    border-left: 3px solid var(--blood);
+    padding-left: 1.5rem;
+  }
+  .eng-line em { color: var(--blood); font-style: normal; }
+  /* knife reveal */
+  .eng-knife {
+    position: absolute;
+    right: 8%; bottom: 15%;
+    opacity: 0;
+    transition: opacity 2s ease;
+    z-index: 4;
+  }
+  .eng-knife.show { opacity: 1; }
+  .eng-hand {
+    position: absolute;
+    right: 6%; bottom: 10%;
+    opacity: 0;
+    transition: opacity 2s ease 0.5s;
+    z-index: 3;
+  }
+  .eng-hand.show { opacity: 1; }
+  /* glitch case files */
+  .eng-cases {
+    position: absolute;
+    bottom: 8%; left: 10%;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    z-index: 4;
+    line-height: 2;
+  }
+  .eng-cases.show { opacity: 1; }
+  .eng-case-line {
+    color: rgba(139,0,0,0.5);
+    animation: caseFlicker 3s ease-in-out infinite;
+  }
+  .eng-case-line:nth-child(2) { animation-delay: 0.4s; color: rgba(139,0,0,0.35); }
+  .eng-case-line:nth-child(3) { animation-delay: 0.8s; color: rgba(139,0,0,0.25); }
+  @keyframes caseFlicker {
+    0%,100% { opacity: 1; }
+    30% { opacity: 0.4; }
+    50% { opacity: 1; }
+    70% { opacity: 0.2; }
+    80% { opacity: 0.9; }
+  }
+
+  /* WORLD */
+  /* WORLD */
+  /* WORLD */
+  #world { flex-direction:column; background:linear-gradient(135deg,var(--midnight) 0%,rgba(26,16,32,0.8) 100%); }
+  .world-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; max-width:1300px; margin-top:2rem; }
+  .world-block { padding:2.5rem; border:1px solid rgba(139,0,0,0.2); position:relative; background:rgba(10,10,18,0.6); transition:border-color .3s, transform .3s; cursor:default; }
+  .world-block:hover { border-color:rgba(139,0,0,0.6); transform:translateY(-4px); }
+  .world-block::before { content:''; position:absolute; top:0; left:0; width:30px; height:1px; background:var(--blood); }
+  .world-block::after { content:''; position:absolute; top:0; left:0; width:1px; height:30px; background:var(--blood); }
+  .world-icon { width:56px; height:56px; margin-bottom:1.2rem; opacity:.85; }
+  .world-block h3 { font-family:'Space Mono',monospace; font-size:1.15rem; letter-spacing:.3em; text-transform:uppercase; font-weight:700; color:var(--blood); margin-bottom:.8rem; }
+  .world-block p { font-size:1.35rem; line-height:1.9; color:var(--fog); font-weight:300; }
+
+  /* CHARACTERS   card grid instead of tabs */
+  #characters { flex-direction:column; background:radial-gradient(ellipse at 80% 50%,rgba(61,0,0,0.15) 0%,var(--midnight) 60%); }
+  .char-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; margin-top:2rem; max-width:1300px; width:100%; }
+  .char-card { padding:2rem 1.5rem; border:1px solid rgba(139,0,0,0.2); background:rgba(10,10,18,0.5); cursor:pointer; transition:all .3s; position:relative; overflow:hidden; }
+  .char-card:hover, .char-card.active { border-color:var(--blood); background:rgba(61,0,0,0.12); transform:translateY(-4px); }
+  .char-card-icon { width:64px; height:64px; margin:0 auto 1rem; display:block; }
+  .char-card-name { font-size:1.4rem; font-weight:300; color:var(--pale); text-align:center; margin-bottom:.3rem; }
+  .char-card-role { font-family:'Space Mono',monospace; font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--blood); font-weight:700; text-align:center; }
+  .char-detail { max-width:1300px; width:100%; margin-top:2rem; padding:2.5rem; border:1px solid rgba(139,0,0,0.3); background:rgba(10,10,18,0.6); display:none; animation:fadeIn .4s ease; }
+  .char-detail.active { display:grid; grid-template-columns:auto 1fr; gap:2.5rem; align-items:start; }
+  .char-detail-icon { width:100px; height:100px; opacity:.9; }
+  .char-info h2 { font-size:2.4rem; font-weight:300; color:var(--pale); margin-bottom:.4rem; }
+  .char-role { font-family:'Space Mono',monospace; font-size:1rem; letter-spacing:.3em; text-transform:uppercase; font-weight:700; color:var(--blood); margin-bottom:1.2rem; }
+  .char-desc { font-size:1.4rem; line-height:1.9; color:var(--fog); font-weight:300; }
+  .char-arc { margin-top:1rem; padding:1rem 1.5rem; border-left:2px solid rgba(196,168,130,0.4); font-style:italic; color:var(--accent); font-size:1.25rem; line-height:1.8; }
+
+  /* EPISODES */
+  #episodes {
+    flex-direction:column; background:var(--void); overflow:hidden; position:relative;
+  }
+  /* VOID CENTRE   idea 5: dark pull inward */
+  #episodes::before {
+    content:'';
+    position:absolute; inset:0; pointer-events:none; z-index:0;
+    background: radial-gradient(ellipse 55% 55% at 50% 50%, rgba(0,0,0,0.7) 0%, transparent 70%),
+                radial-gradient(ellipse 80% 60% at 50% 50%, rgba(139,0,0,0.07) 0%, transparent 80%);
+  }
+  /* HEARTBEAT PULSE   idea 2 */
+  .ep-pulse-ring {
+    position:absolute; inset:0; pointer-events:none; z-index:0;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .ep-pulse-circle {
+    position:absolute;
+    border-radius:50%;
+    border:1px solid rgba(139,0,0,0.06);
+    animation:epPulseRing 4s ease-out infinite;
+  }
+  .ep-pulse-circle:nth-child(2) { animation-delay:1.3s; }
+  .ep-pulse-circle:nth-child(3) { animation-delay:2.6s; }
+  @keyframes epPulseRing {
+    0%   { width:0; height:0; opacity:0.8; }
+    100% { width:140vw; height:140vw; opacity:0; }
+  }
+  /* GHOST EYES   idea 1 */
+  /* BIG CENTRAL EYE in episodes background */
+  .ep-big-eye-wrap {
+    position: absolute;
+    top: 50%; left: 62%;
+    transform: translate(-50%, -50%);
+    width: 110%; max-width: 1200px;
+    pointer-events: none; z-index: 3;
+    opacity: 0.32;
+    filter: blur(1.5px);
+    animation: bigEyePulse 7s ease-in-out infinite;
+  }
+  .ep-big-eye-wrap svg { width: 100%; height: auto; }
+  @keyframes bigEyePulse {
+    0%,100% { opacity: 0.32; filter: blur(1.5px); transform: translate(-50%,-50%) scaleX(1); }
+    35%     { opacity: 0.42; filter: blur(0.8px); transform: translate(-50%,-50%) scaleX(1.015); }
+    55%     { opacity: 0.22; filter: blur(2.5px); transform: translate(-50%,-50%) scaleX(0.985); }
+    75%     { opacity: 0.38; filter: blur(1.2px); transform: translate(-50%,-50%) scaleX(1.01); }
+  }
+  @keyframes irisRotate { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+  /* ghost small eyes */
+  .ep-eyes-layer { position:absolute; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
+  .ep-ghost-eye {
+    position:absolute;
+    opacity:0;
+    animation:eyeGhostBlink linear infinite;
+  }
+  @keyframes eyeGhostBlink {
+    0%,100% { opacity:0; }
+    10%,90% { opacity:var(--eo); }
+    45%,55% { opacity:0; }
+  }
+  /* SCATTERED CASE FILES   idea 3 */
+  .ep-case-scatter { position:absolute; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
+  .ep-case-file {
+    position:absolute;
+    font-family:'Space Mono',monospace;
+    font-size:.62rem;
+    letter-spacing:.15em;
+    color:rgba(139,0,0,0.22);
+    white-space:nowrap;
+    animation:caseScatterFlicker ease-in-out infinite;
+    transform:rotate(var(--cr));
+  }
+  @keyframes caseScatterFlicker {
+    0%,100% { opacity:0; }
+    20%,80% { opacity:1; }
+    40%     { opacity:0.3; }
+    60%     { opacity:0.8; }
+  }
+  /* KNIFE   idea 4: always present, barely visible, brightens at ep05 */
+  .ep-knife-overlay {
+    position:absolute;
+    bottom:2rem; right:4rem;
+    opacity:0.06;
+    transition:opacity 2.5s ease;
+    pointer-events:none; z-index:3;
+  }
+  .ep-knife-overlay.show { opacity:0.55; }
+  /* grid */
+  .ep-grid { display:grid; grid-template-columns:1fr 1fr; gap:0; max-width:1300px; width:100%; margin-top:2rem; position:relative; z-index:4; }
+  /* each item */
+  .ep-item {
+    display:grid; grid-template-columns:56px 1fr; gap:1.2rem;
+    padding:1.4rem 1.5rem;
+    border-bottom:1px solid rgba(139,0,0,0.1);
+    cursor:pointer;
+    transition:background .4s, opacity .4s, filter .4s;
+    align-items:start; position:relative;
+  }
+  .ep-item:nth-child(odd) { border-right:1px solid rgba(139,0,0,0.1); }
+  .ep-item.ep-glow { background:rgba(139,0,0,0.1); border-color:rgba(139,0,0,0.4); }
+  .ep-item.ep-glow .ep-icon-wrap { border-color:var(--blood); background:rgba(139,0,0,0.15); box-shadow:0 0 18px rgba(139,0,0,0.4); }
+  .ep-item.ep-glow .ep-title { color:var(--pale); }
+  .ep-item.ep-broken { opacity:0.5; filter:blur(0.5px); }
+  .ep-item.ep-broken .ep-title { filter:blur(0.8px); color:var(--ash); }
+  /* IDEA 6: subtle text drift on normal items */
+  .ep-item:not(.ep-broken):not(.ep-glow) .ep-title {
+    animation: textDrift 8s ease-in-out infinite;
+    animation-delay: var(--td, 0s);
+  }
+  @keyframes textDrift {
+    0%,100% { transform:translate(0,0); }
+    25%     { transform:translate(1px,0); }
+    75%     { transform:translate(-1px,0.5px); }
+  }
+  @keyframes epGlitch {
+    0%   { transform:translate(0,0); filter:none; }
+    10%  { transform:translate(-4px,1px); filter:brightness(1.8) hue-rotate(20deg); }
+    20%  { transform:translate(4px,-2px); filter:blur(1.5px); }
+    30%  { transform:translate(-2px,2px); filter:none; }
+    40%  { transform:translate(0,0) skewX(3deg); }
+    50%  { transform:translate(3px,-2px); filter:brightness(0.5); }
+    65%  { transform:translate(-2px,1px) skewX(-2deg); }
+    80%  { transform:translate(0,0); filter:none; }
+    100% { transform:translate(0,0); filter:none; }
+  }
+  .ep-item.ep-glitching { animation: epGlitch 0.7s ease; }
+  .ep-icon-wrap { width:48px; height:48px; border:1px solid rgba(139,0,0,0.3); border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:.3rem; transition:border-color .4s, background .4s, box-shadow .4s; }
+  .ep-icon-wrap svg { width:22px; height:22px; }
+  .ep-num-label { font-family:'Space Mono',monospace; font-size:.8rem; color:var(--ash); margin-bottom:.2rem; }
+  .ep-title { font-size:1.6rem; font-weight:400; color:var(--pale); font-style:italic; margin-bottom:.3rem; transition:color .4s, filter .4s; }
+  .ep-teaser { font-family:'Space Mono',monospace; font-size:.85rem; letter-spacing:.05em; color:var(--ash); line-height:1.5; }
+  /* CCTV — big and visible */
+  .ep-cctv {
+    position: absolute;
+    top: 1.5rem; right: 2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 1.1rem;
+    color: rgba(139,0,0,0.95);
+    letter-spacing: 0.18em;
+    text-align: right;
+    line-height: 2.4;
+    z-index: 10;
+    border: 1px solid rgba(139,0,0,0.5);
+    border-left: 3px solid rgba(139,0,0,0.7);
+    padding: 1.2rem 1.8rem;
+    background: rgba(0,0,0,0.65);
+    min-width: 340px;
+    backdrop-filter: blur(2px);
+  }
+  .ep-cctv-header {
+    display: flex; align-items: center; gap: .7rem;
+    justify-content: flex-end; margin-bottom: .4rem;
+    font-size: 1.1rem;
+  }
+  .ep-rec {
+    display: inline-block; width: 13px; height: 13px;
+    border-radius: 50%; background: var(--blood);
+    animation: recBlink 1s ease-in-out infinite;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px rgba(139,0,0,0.8);
+  }
+  @keyframes recBlink { 0%,100%{opacity:1;box-shadow:0 0 8px rgba(139,0,0,0.8)} 50%{opacity:0.1;box-shadow:none} }
+  .ep-timestamp {
+    display: block;
+    font-size: 2.2rem;
+    color: var(--blood);
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    margin: 0.3rem 0;
+    animation: tsFlicker 3s ease-in-out infinite;
+    text-shadow: 0 0 20px rgba(139,0,0,0.4);
+  }
+  @keyframes tsFlicker { 0%,100%{opacity:1} 45%{opacity:1} 50%{opacity:0.15} 55%{opacity:1} 80%{opacity:1} 85%{opacity:0.35} 90%{opacity:1} }
+  .ep-cctv-meta { font-size: .85rem; color: rgba(139,0,0,0.6); letter-spacing: 0.2em; }
+
+
+  /* SUSTAINABILITY */
+  #sustainability {
+    flex-direction: column;
+    background: #050508;
+    position: relative;
+    overflow: hidden;
+  }
+  /* breathing void */
+  #sustainability::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(0,0,0,0.8) 0%, transparent 70%);
+    animation: sustainBreathe 7s ease-in-out infinite;
+    pointer-events: none; z-index: 0;
+  }
+  @keyframes sustainBreathe {
+    0%,100% { transform: scale(1);   opacity: 1; }
+    50%      { transform: scale(1.08); opacity: 0.7; }
+  }
+  /* ghost text layer */
+  .sustain-ghost-text {
+    position: absolute; inset: 0;
+    pointer-events: none; z-index: 1;
+    overflow: hidden;
+  }
+  .sgt {
+    position: absolute;
+    font-family: 'Space Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.4em;
+    color: rgba(139,0,0,0.55);
+    animation: sgtFade ease-in-out infinite, sgtDrift ease-in-out infinite;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  @keyframes sgtFade {
+    0%,100% { opacity: 0; }
+    25%,75% { opacity: 1; }
+    50%      { opacity: 0.6; }
+  }
+  @keyframes sgtDrift {
+    0%,100% { transform: translateY(0px) translateX(0px); }
+    33%     { transform: translateY(-8px) translateX(4px); }
+    66%     { transform: translateY(5px) translateX(-3px); }
+  }
+  /* eye fragments layer */
+  .sustain-eyes {
+    position: absolute; inset: 0;
+    pointer-events: none; z-index: 1;
+    overflow: hidden;
+  }
+  /* red signal line connecting cards */
+  .sustain-signal {
+    position: absolute;
+    pointer-events: none; z-index: 2;
+    overflow: hidden;
+  }
+  /* card grid */
+  .sustain-grid {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 3rem; max-width: 1300px; margin-top: 2rem;
+    position: relative; z-index: 3;
+  }
+  .sustain-card {
+    padding: 3rem 2.5rem;
+    background: rgba(5,5,8,0.85);
+    border-top: 2px solid var(--blood);
+    transition: transform .4s, box-shadow .4s, background .4s;
+    position: relative; overflow: hidden;
+  }
+  /* card hover: glow bleeds out + background darkens */
+  .sustain-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 60px rgba(139,0,0,0.12), 0 0 120px rgba(139,0,0,0.06);
+    background: rgba(10,0,0,0.92);
+  }
+  /* hover silhouette behind card 1 */
+  .sustain-card[data-card="s1"]::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(139,0,0,0.0) 0%, transparent 70%);
+    transition: background 0.6s ease;
+    z-index: 0;
+  }
+  .sustain-card[data-card="s1"]:hover::before {
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(139,0,0,0.08) 0%, transparent 70%);
+  }
+  /* double exposure on card 2 hover */
+  .sustain-card[data-card="s2"]:hover { filter: contrast(1.05); }
+  /* abstraction on card 3 hover */
+  .sustain-card[data-card="s3"]:hover { filter: hue-rotate(5deg) brightness(0.9); }
+  /* glitch on h3 hover */
+  .sustain-card:hover h3 { animation: titleGlitch 0.4s ease; }
+  @keyframes titleGlitch {
+    0%,100% { transform: none; opacity: 1; }
+    20%     { transform: translateX(-2px); opacity: 0.8; }
+    40%     { transform: translateX(2px); opacity: 1; }
+    60%     { transform: translateX(-1px) skewX(1deg); }
+    80%     { transform: translateX(0); opacity: 0.9; }
+  }
+  /* all card content above pseudo */
+  .sustain-card > * { position: relative; z-index: 1; }
+  .sustain-icon { width:72px; height:72px; margin-bottom:1.5rem; }
+  .sustain-card .season-num { font-family:'Space Mono',monospace; font-size:1.1rem; letter-spacing:.4em; color:var(--blood); font-weight:700; text-transform:uppercase; margin-bottom:.6rem; }
+  .sustain-card h3 { font-size:2.2rem; font-weight:400; color:var(--pale); margin-bottom:.8rem; font-style:italic; }
+  .sustain-card p { font-size:1.4rem; line-height:1.9; color:var(--fog); font-weight:300; }
+
+  /* AUDIENCE */
+  #audience { flex-direction:column; background:linear-gradient(to bottom,var(--midnight),var(--void)); }
+  .audience-split { display:grid; grid-template-columns:1fr 1fr; gap:6rem; max-width:1300px; margin-top:2rem; }
+  .audience-col h3 { font-family:'Space Mono',monospace; font-size:1.3rem; letter-spacing:.3em; text-transform:uppercase; font-weight:700; color:var(--blood); margin-bottom:1.5rem; }
+  .stat-row { display:flex; align-items:center; gap:1.5rem; margin-bottom:2rem; }
+  .stat-icon { width:48px; height:48px; flex-shrink:0; }
+  .stat-text-wrap { display:flex; flex-direction:column; }
+  .stat-num { font-size:3.5rem; font-weight:300; color:var(--accent); font-family:'Cormorant Garamond',serif; line-height:1; }
+  .stat-desc { font-size:1.2rem; color:var(--fog); line-height:1.5; margin-top:.2rem; }
+  .platform-tags { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1rem; }
+  .platform-tag { display:inline-flex; align-items:center; gap:.5rem; padding:.4rem 1rem; border:1px solid rgba(139,0,0,0.4); font-family:'Space Mono',monospace; font-size:.9rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ash); transition:all .3s; }
+  .platform-tag svg { width:18px; height:18px; }
+  .platform-tag:hover { border-color:var(--blood); color:var(--pale); background:rgba(139,0,0,0.1); }
+  .comp-item { display:flex; align-items:flex-start; gap:1rem; margin-bottom:1.5rem; }
+  .comp-vs { font-family:'Space Mono',monospace; font-size:.9rem; color:var(--blood); letter-spacing:.1em; flex-shrink:0; margin-top:.3rem; font-weight:700; }
+  .comp-text { font-size:1.35rem; color:var(--fog); line-height:1.8; }
+  .comp-title { color:var(--accent); font-style:italic; }
+
+  /* HOOK */
+  #hook { flex-direction:column; text-align:center; background:radial-gradient(ellipse at 50% 60%,rgba(139,0,0,0.2) 0%,var(--midnight) 60%); position:relative; overflow:hidden; }
+  .hook-bg-text { position:absolute; font-size:20vw; font-weight:300; color:rgba(139,0,0,0.12); top:50%; left:50%; transform:translate(-50%,-50%); white-space:nowrap; pointer-events:none; font-style:italic; }
+  .hook-quote { font-size:clamp(2rem,4vw,3.5rem); font-weight:300; font-style:italic; color:var(--pale); max-width:700px; line-height:1.5; position:relative; z-index:2; }
+  .hook-quote span { color:var(--blood); }
+  .hook-cta { margin-top:3rem; position:relative; z-index:2; }
+  .hook-line { font-family:'Space Mono',monospace; font-size:1.1rem; letter-spacing:.4em; text-transform:uppercase; color:var(--accent); line-height:2; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  .reveal { opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  .reveal-delay-1 { transition-delay:.1s; }
+  .reveal-delay-2 { transition-delay:.2s; }
+  .reveal-delay-3 { transition-delay:.3s; }
+  .reveal-delay-4 { transition-delay:.4s; }
+
+  @media (max-width:768px) {
+    section { padding:3rem 2rem; }
+    .world-grid, .char-grid, .ep-grid, .sustain-grid, .audience-split { grid-template-columns:1fr; }
+    nav { right:.8rem; }
+  }
+</style>
+</head>
+<body>
+<div id="globalEyes"></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div id="progress-bar"></div>
+
+<nav id="nav">
+  <div class="nav-dot active" data-section="hero" data-label="Title"></div>
+  <div class="nav-dot" data-section="logline" data-label="Logline"></div>
+  <div class="nav-dot" data-section="engine" data-label="Engine"></div>
+  <div class="nav-dot" data-section="world" data-label="World"></div>
+  <div class="nav-dot" data-section="characters" data-label="Characters"></div>
+  <div class="nav-dot" data-section="episodes" data-label="Episodes"></div>
+  <div class="nav-dot" data-section="sustainability" data-label="Seasons"></div>
+  <div class="nav-dot" data-section="audience" data-label="Audience"></div>
+  <div class="nav-dot" data-section="hook" data-label="Hook"></div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="eye-container">
+    <div class="eye-lid"></div>
+    <div class="eye-outer"><div class="eye-inner"></div></div>
+  </div>
+  <h1 class="hero-title glitch" data-text="The Spectator Within">
+    <em>A Series by Meera Alzaabi</em>
+    The Spectator Within
+  </h1>
+  <p class="hero-sub">Psychological Thriller · 1-Hour Drama · Abu Dhabi, UAE</p>
+  <div class="hero-meta">
+    <div class="meta-item"><span class="meta-label">Format</span><span class="meta-value">8 Episodes / Season</span></div>
+    <div class="meta-item"><span class="meta-label">Platform</span><span class="meta-value">OSN+ and Netflix</span></div>
+    <div class="meta-item"><span class="meta-label">Genre</span><span class="meta-value">Psychological · Mystery · Supernatural</span></div>
+  </div>
+  <div class="scroll-cue">scroll to descend</div>
+</section>
+
+<!-- LOGLINE -->
+<section id="logline">
+  <div class="logline-particles" id="loglineParticles"></div>
+  <div class="logline-grid-overlay"></div>
+  <div class="logline-scan"></div>
+
+  <div class="logline-content reveal">
+    <div class="logline-eyeline">
+      <span class="logline-tag">The Logline</span>
+      <div class="logline-tag-line"></div>
+      <span class="logline-redact">classified</span>
+    </div>
+
+    <p class="logline-text">
+      A 24-year-old Emirati woman begins experiencing
+      <span class="logline-highlight">dreams that come true the next day</span>,
+      drawing her into violent crimes and forcing her to question
+      whether she is
+      <span class="logline-highlight">witnessing justice&nbsp; &nbsp;or becoming part of it.</span>
+    </p>
+
+    <div class="logline-bottom">
+      <span class="logline-counter">FILE_0001 · CASE OPEN · SUBJECT: UNKNOWN</span>
+    </div>
+  </div>
+</section>
+
+<!-- ENGINE OF THE SHOW -->
+<section id="engine">
+
+  <div class="eng-bg"></div>
+
+  <!-- floating word fragments -->
+  <div class="eng-fragments" id="engFragments"></div>
+
+  <!-- knife silhouette -->
+  <svg class="eng-knife" id="engKnife" width="120" height="300" viewBox="0 0 120 300" fill="none">
+    <path d="M58 10 L65 10 L70 200 L58 200 Z" fill="rgba(196,168,130,0.12)" stroke="rgba(196,168,130,0.2)" stroke-width="0.5"/>
+    <path d="M58 10 L65 10 L62 80 Z" fill="rgba(196,168,130,0.2)"/>
+    <rect x="52" y="200" width="18" height="50" rx="2" fill="rgba(139,0,0,0.15)" stroke="rgba(139,0,0,0.2)" stroke-width="0.5"/>
+    <line x1="58" y1="10" x2="70" y2="180" stroke="rgba(196,168,130,0.15)" stroke-width="0.5"/>
+  </svg>
+
+  <!-- hand silhouette -->
+  <svg class="eng-hand" id="engHand" width="200" height="220" viewBox="0 0 200 220" fill="none">
+    <path d="M80 220 Q70 180 72 150 L68 80 Q68 65 78 65 Q88 65 88 80 L88 120 Q92 105 92 80 L92 60 Q92 45 102 45 Q112 45 112 60 L112 100 Q116 85 116 65 Q116 50 124 50 Q132 50 132 65 L132 105 Q136 92 140 80 Q144 68 152 72 Q160 76 156 90 L140 150 Q142 165 138 220 Z" fill="rgba(61,0,0,0.2)" stroke="rgba(139,0,0,0.15)" stroke-width="1"/>
+  </svg>
+
+  <!-- case file flicker -->
+  <div class="eng-cases" id="engCases">
+    <div class="eng-case-line">CASE_014 · STATUS: CLOSED · EVIDENCE: MISSING</div>
+    <div class="eng-case-line">CASE_027 · STATUS: CORRUPTED · SUSPECT: UNKNOWN</div>
+    <div class="eng-case-line">CASE_031 · STATUS: [REDACTED] · FILE: SEALED</div>
+  </div>
+
+  <!-- main sequenced content -->
+  <div class="eng-content" id="engContent">
+    <div class="eng-line eng-line-1" id="el1">Each episode begins with a vision.</div>
+    <div class="eng-line eng-line-2" id="el2">A crime that has not happened yet.</div>
+    <div class="eng-timer" id="engTimer"><span class="eng-timer-pulse"></span><span id="timerDisplay">08:47:23</span></div>
+    <div class="eng-line eng-line-3" id="el3">When she wakes, she has <em>limited time.</em></div>
+    <div class="eng-line eng-line-4" id="el4">Every case reveals something deeper. Hidden pasts. A system that failed.</div>
+    <div class="eng-line eng-line-5" id="el5">But at the same time, she is trying to understand her own ability.</div>
+    <div class="eng-line eng-line-6" id="el6">Because with every case, the mystery does not just grow around the crimes.<br><em>It grows around her.</em></div>
+  </div>
+
+</section>
+
+<!-- WORLD -->
+<section id="world">
+  <div style="max-width:1300px;width:100%">
+    <p class="section-label reveal">The World</p>
+    <div class="world-grid">
+
+      <div class="world-block reveal reveal-delay-1">
+        <svg class="world-icon" viewBox="0 0 56 56" fill="none">
+          <path d="M28 8 L48 20 L48 36 L28 48 L8 36 L8 20 Z" stroke="#8B0000" stroke-width="1.5" fill="none" opacity="0.6"/>
+          <path d="M28 14 L42 22 L42 34 L28 42 L14 34 L14 22 Z" stroke="#8B0000" stroke-width="1" fill="rgba(139,0,0,0.08)"/>
+          <line x1="28" y1="8" x2="28" y2="48" stroke="#8B0000" stroke-width="0.5" opacity="0.4"/>
+          <line x1="8" y1="28" x2="48" y2="28" stroke="#8B0000" stroke-width="0.5" opacity="0.4"/>
+          <circle cx="28" cy="28" r="4" fill="#8B0000" opacity="0.7"/>
+        </svg>
+        <h3>A Fictional Abu Dhabi</h3>
+        <p>Not the Abu Dhabi we're used to seeing. A version where justice has cracks, the corrupt escape, and someone has decided to fill the silence outside the law.</p>
+      </div>
+
+      <div class="world-block reveal reveal-delay-2">
+        <svg class="world-icon" viewBox="0 0 56 56" fill="none">
+          <circle cx="28" cy="22" r="12" stroke="#8B0000" stroke-width="1.5" fill="rgba(139,0,0,0.06)"/>
+          <path d="M16 22 Q16 14 28 14 Q40 14 40 22" stroke="#8B0000" stroke-width="1" fill="none"/>
+          <path d="M20 34 Q20 46 28 46 Q36 46 36 34" stroke="#8B0000" stroke-width="1.5" fill="none" opacity="0.6"/>
+          <line x1="28" y1="10" x2="28" y2="16" stroke="#C4A882" stroke-width="1.5" opacity="0.6"/>
+          <line x1="22" y1="12" x2="24" y2="17" stroke="#C4A882" stroke-width="1" opacity="0.4"/>
+          <line x1="34" y1="12" x2="32" y2="17" stroke="#C4A882" stroke-width="1" opacity="0.4"/>
+          <circle cx="28" cy="22" r="3" fill="#8B0000" opacity="0.5"/>
+          <path d="M24 22 Q28 26 32 22" stroke="#C4A882" stroke-width="1" fill="none" opacity="0.5"/>
+        </svg>
+        <h3>The Interior</h3>
+        <p>Sarah cannot ask for help. She cannot speak of what she sees. The most dangerous space in this show is not a crime scene. It is her own mind.</p>
+      </div>
+
+      <div class="world-block reveal reveal-delay-3">
+        <svg class="world-icon" viewBox="0 0 56 56" fill="none">
+          <rect x="10" y="28" width="36" height="20" rx="1" stroke="#8B0000" stroke-width="1.5" fill="rgba(139,0,0,0.06)"/>
+          <path d="M10 28 L28 14 L46 28" stroke="#8B0000" stroke-width="1.5" fill="none"/>
+          <rect x="22" y="36" width="12" height="12" stroke="#8B0000" stroke-width="1" fill="rgba(139,0,0,0.1)"/>
+          <path d="M22 36 L28 30 L34 36" stroke="#C4A882" stroke-width="1" fill="none" opacity="0.6"/>
+          <line x1="14" y1="48" x2="14" y2="40" stroke="#8B0000" stroke-width="1" opacity="0.4"/>
+          <line x1="14" y1="40" x2="20" y2="40" stroke="#8B0000" stroke-width="1" opacity="0.4"/>
+          <circle cx="42" cy="22" r="6" stroke="#C4A882" stroke-width="1" fill="none" opacity="0.5"/>
+          <line x1="42" y1="19" x2="42" y2="25" stroke="#C4A882" stroke-width="1" opacity="0.5"/>
+          <line x1="39" y1="22" x2="45" y2="22" stroke="#C4A882" stroke-width="1" opacity="0.5"/>
+        </svg>
+        <h3>The System</h3>
+        <p>A detective who stopped believing in official justice and quietly decided to correct it himself. A woman trained in law, watching the rules be rewritten in the dark.</p>
+      </div>
+
+      <div class="world-block reveal reveal-delay-4">
+        <svg class="world-icon" viewBox="0 0 56 56" fill="none">
+          <circle cx="28" cy="28" r="18" stroke="#8B0000" stroke-width="1" fill="none" opacity="0.3"/>
+          <circle cx="28" cy="28" r="12" stroke="#8B0000" stroke-width="1.5" fill="rgba(139,0,0,0.06)"/>
+          <circle cx="28" cy="28" r="6" stroke="#C4A882" stroke-width="1" fill="rgba(196,168,130,0.08)" opacity="0.7"/>
+          <line x1="28" y1="10" x2="28" y2="16" stroke="#8B0000" stroke-width="1.5" opacity="0.5"/>
+          <line x1="28" y1="40" x2="28" y2="46" stroke="#8B0000" stroke-width="1.5" opacity="0.5"/>
+          <line x1="10" y1="28" x2="16" y2="28" stroke="#8B0000" stroke-width="1.5" opacity="0.5"/>
+          <line x1="40" y1="28" x2="46" y2="28" stroke="#8B0000" stroke-width="1.5" opacity="0.5"/>
+          <path d="M20 20 Q28 14 36 20 Q42 28 36 36 Q28 42 20 36 Q14 28 20 20" stroke="#C4A882" stroke-width="0.5" fill="none" opacity="0.3"/>
+        </svg>
+        <h3>The Tone</h3>
+        <p>Desaturated. Claustrophobic. Dream sequences that bleed into waking life until neither Sarah nor the audience can trust what is real.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CHARACTERS   card grid + detail panel -->
+<section id="characters">
+  <div style="max-width:1300px;width:100%">
+    <p class="section-label reveal">The Characters</p>
+
+    <div class="char-grid reveal">
+
+      <!-- SARAH -->
+      <div class="char-card active" data-char="sarah" onclick="selectChar('sarah')">
+        <svg class="char-card-icon" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="20" r="10" stroke="#8B0000" stroke-width="1.5" fill="rgba(139,0,0,0.08)"/>
+          <path d="M14 54 Q14 38 32 38 Q50 38 50 54" stroke="#8B0000" stroke-width="1.5" fill="none"/>
+          <path d="M24 16 Q28 10 32 14 Q36 10 40 16" stroke="#C4A882" stroke-width="1" fill="none" opacity="0.7"/>
+          <circle cx="28" cy="20" r="1.5" fill="#C4A882" opacity="0.7"/>
+          <circle cx="36" cy="20" r="1.5" fill="#C4A882" opacity="0.7"/>
+          <path d="M29 24 Q32 27 35 24" stroke="#C4A882" stroke-width="1" fill="none" opacity="0.5"/>
+          <path d="M26 36 L22 44 M38 36 L42 44" stroke="#8B0000" stroke-width="1" opacity="0.4"/>
+          <circle cx="32" cy="14" r="2" fill="rgba(139,0,0,0.3)" stroke="#8B0000" stroke-width="0.5"/>
+        </svg>
+        <div class="char-card-name">Sarah Salem</div>
+        <div class="char-card-role">Protagonist</div>
+      </div>
+
+      <!-- ALI -->
+      <div class="char-card" data-char="ali" onclick="selectChar('ali')">
+        <svg class="char-card-icon" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="20" r="10" stroke="#8B0000" stroke-width="1.5" fill="rgba(139,0,0,0.08)"/>
+          <path d="M14 54 Q14 38 32 38 Q50 38 50 54" stroke="#8B0000" stroke-width="1.5" fill="none"/>
+          <rect x="20" y="10" width="24" height="6" rx="3" stroke="#C4A882" stroke-width="1" fill="rgba(196,168,130,0.1)" opacity="0.8"/>
+          <path d="M26 20 L26 24 M38 20 L38 24" stroke="#8B0000" stroke-width="1" opacity="0.5"/>
+          <circle cx="28" cy="21" r="1.5" fill="#8B0000" opacity="0.6"/>
+          <circle cx="36" cy="21" r="1.5" fill="#8B0000" opacity="0.6"/>
+          <path d="M28 25 L32 23 L36 25" stroke="#8B0000" stroke-width="1" fill="none" opacity="0.4"/>
+          <line x1="32" y1="38" x2="32" y2="46" stroke="#C4A882" stroke-width="1" opacity="0.5"/>
+          <path d="M26 42 L32 46 L38 42" stroke="#C4A882" stroke-width="1" fill="none" opacity="0.4"/>
+        </svg>
+        <div class="char-card-name">Detective Ali</div>
+        <div class="char-card-role">Investigator</div>
+      </div>
+
+      <!-- FATIMA -->
+      <div class="char-card" data-char="fatima" onclick="selectChar('fatima')">
+        <svg class="char-card-icon" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="20" r="10" stroke="#8B0000" stroke-width="1.5" fill="rgba(139,0,0,0.08)"/>
+          <path d="M14 54 Q14 38 32 38 Q50 38 50 54" stroke="#8B0000" stroke-width="1.5" fill="none"/>
+          <circle cx="40" cy="44" r="10" stroke="#C4A882" stroke-width="1.5" fill="rgba(196,168,130,0.06)"/>
+          <line x1="40" y1="38" x2="40" y2="50" stroke="#C4A882" stroke-width="1" opacity="0.6"/>
+          <line x1="34" y1="44" x2="46" y2="44" stroke="#C4A882" stroke-width="1" opacity="0.6"/>
+          <circle cx="37" cy="41" r="2" stroke="#C4A882" stroke-width="1" fill="none" opacity="0.5"/>
+          <path d="M28 21 Q32 24 36 21" stroke="#C4A882" stroke-width="1" fill="none" opacity="0.6"/>
+        </svg>
+        <div class="char-card-name">Fatima</div>
+        <div class="char-card-role">Forensics</div>
+      </div>
+
+      <!-- AMNA -->
+      <div class="char-card" data-char="amna" onclick="selectChar('amna')">
+        <svg class="char-card-icon" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="20" r="10" stroke="#8B0000" stroke-width="1.5" fill="rgba(139,0,0,0.08)" opacity="0.6"/>
+          <path d="M14 54 Q14 38 32 38 Q50 38 50 54" stroke="#8B0000" stroke-width="1.5" fill="none" opacity="0.6"/>
+          <path d="M22 14 Q32 8 42 14" stroke="#C4A882" stroke-width="1" fill="none" opacity="0.5"/>
+          <circle cx="28" cy="20" r="1.5" fill="#C4A882" opacity="0.5"/>
+          <circle cx="36" cy="20" r="1.5" fill="#C4A882" opacity="0.5"/>
+          <path d="M28 24 Q32 27 36 24" stroke="#C4A882" stroke-width="1" fill="none" opacity="0.4"/>
+          <path d="M32 38 L32 54" stroke="rgba(139,0,0,0.3)" stroke-width="1" stroke-dasharray="2 3"/>
+          <circle cx="32" cy="56" r="2" fill="rgba(139,0,0,0.3)"/>
+        </svg>
+        <div class="char-card-name">Amna</div>
+        <div class="char-card-role">The Catalyst</div>
+      </div>
+
+    </div>
+
+    <!-- Detail panel -->
+    <div class="char-detail active" id="detail-sarah">
+      <svg class="char-detail-icon" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="20" r="10" stroke="#8B0000" stroke-width="1.5" fill="rgba(139,0,0,0.08)"/>
+        <path d="M14 54 Q14 38 32 38 Q50 38 50 54" stroke="#8B0000" stroke-width="1.5" fill="none"/>
+        <path d="M24 16 Q28 10 32 14 Q36 10 40 16" stroke="#C4A882" stroke-width="1" fill="none" opacity="0.7"/>
+        <circle cx="28" cy="20" r="1.5" fill="#C4A882" opacity="0.7"/>
+        <circle cx="36" cy="20" r="1.5" fill="#C4A882" opacity="0.7"/>
+        <path d="M29 24 Q32 27 35 24" stroke="#C4A882" stroke-width="1" fill="none" opacity="0.5"/>
+        <circle cx="32" cy="14" r="2" fill="rgba(139,0,0,0.3)" stroke="#8B0000" stroke-width="0.5"/>
+      </svg>
+      <div class="char-info">
+        <h2>Sarah Salem</h2>
+        <p class="char-role">Protagonist · 24 · Law Graduate</p>
+        <p class="char-desc">Intelligent, observant, deeply empathetic but conditioned to suppress her voice. She believes in justice yet has watched power override truth her entire life. Her visions are not a gift. They are a sentence.</p>
+        <p class="char-arc">Arc: Curiosity → Control → Fear → a complete loss of trust in herself.</p>
+      </div>
+    </div>
+
+    <div class="char-detail" id="detail-ali">
+      <svg class="char-detail-icon" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="20" r="10" stroke="#8B0000" stroke-width="1.5" fill="rgba(139,0,0,0.08)"/>
+        <path d="M14 54 Q14 38 32 38 Q50 38 50 54" stroke="#8B0000" stroke-width="1.5" fill="none"/>
+        <rect x="20" y="10" width="24" height="6" rx="3" stroke="#C4A882" stroke-width="1" fill="rgba(196,168,130,0.1)" opacity="0.8"/>
+        <line x1="32" y1="38" x2="32" y2="46" stroke="#C4A882" stroke-width="1" opacity="0.5"/>
+        <path d="M26 42 L32 46 L38 42" stroke="#C4A882" stroke-width="1" fill="none" opacity="0.4"/>
+      </svg>
+      <div class="char-info">
+        <h2>Detective Ali</h2>
+        <p class="char-role">Investigator · Emirati · Morally Ambiguous</p>
+        <p class="char-desc">Calm, composed, perceptive. He understands the system   its strengths and its failures. He appears to support Sarah while withholding key truths. Protector? Manipulator? The answer depends on what you believe justice means.</p>
+        <p class="char-arc">Arc: Trustworthy ally → Architect of something Sarah can't name → A man who knows more than he should.</p>
+      </div>
+    </div>
+
+    <div class="char-detail" id="detail-fatima">
+      <svg class="char-detail-icon" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="20" r="10" stroke="#8B0000" stroke-width="1.5" fill="rgba(139,0,0,0.08)"/>
+        <path d="M14 54 Q14 38 32 38 Q50 38 50 54" stroke="#8B0000" stroke-width="1.5" fill="none"/>
+        <circle cx="40" cy="44" r="10" stroke="#C4A882" stroke-width="1.5" fill="rgba(196,168,130,0.06)"/>
+        <line x1="40" y1="38" x2="40" y2="50" stroke="#C4A882" stroke-width="1" opacity="0.6"/>
+        <line x1="34" y1="44" x2="46" y2="44" stroke="#C4A882" stroke-width="1" opacity="0.6"/>
+      </svg>
+      <div class="char-info">
+        <h2>Fatima</h2>
+        <p class="char-role">Forensics Specialist · Sarah's Anchor</p>
+        <p class="char-desc">Practical, grounded, logic-driven. She represents evidence-based reality   the thing Sarah is losing. Her presence asks: what happens when the truth cannot be fingerprinted?</p>
+        <p class="char-arc">Arc: Detached analyst → Someone forced to confront the limits of evidence when the person she trusts most cannot be explained by it.</p>
+      </div>
+    </div>
+
+    <div class="char-detail" id="detail-amna">
+      <svg class="char-detail-icon" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="20" r="10" stroke="#8B0000" stroke-width="1.5" fill="rgba(139,0,0,0.08)" opacity="0.6"/>
+        <path d="M14 54 Q14 38 32 38 Q50 38 50 54" stroke="#8B0000" stroke-width="1.5" fill="none" opacity="0.6"/>
+        <path d="M32 38 L32 56" stroke="rgba(139,0,0,0.4)" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <circle cx="32" cy="58" r="3" fill="rgba(139,0,0,0.4)"/>
+      </svg>
+      <div class="char-info">
+        <h2>Amna</h2>
+        <p class="char-role">Supporting Character · 18 · Law Intern</p>
+        <p class="char-desc">Quiet, hopeful, full of futures. A brief interaction with Sarah leaves a lasting impression. Her presence disrupts the pattern Sarah begins to rely on. She becomes the moment where everything stops making sense.</p>
+        <p class="char-arc">Some characters don't need a long arc. They need one scene that changes everything.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EPISODES -->
+<section id="episodes">
+
+  <!-- HEARTBEAT PULSE RINGS -->
+  <div class="ep-pulse-ring">
+    <div class="ep-pulse-circle"></div>
+    <div class="ep-pulse-circle"></div>
+    <div class="ep-pulse-circle"></div>
+  </div>
+
+  <!-- BIG BACKGROUND EYE — the centrepiece -->
+  <div class="ep-big-eye-wrap" id="epBigEye">
+    <svg viewBox="0 0 600 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- outer glow -->
+      <ellipse cx="300" cy="140" rx="290" ry="130" fill="none" stroke="rgba(139,0,0,0.15)" stroke-width="1"/>
+      <!-- almond shape -->
+      <path d="M10 140 Q150 20 300 60 Q450 20 590 140 Q450 260 300 220 Q150 260 10 140Z"
+            fill="rgba(139,0,0,0.06)" stroke="rgba(139,0,0,0.45)" stroke-width="2"/>
+      <!-- upper lid detail -->
+      <path d="M10 140 Q150 30 300 65 Q450 30 590 140"
+            fill="none" stroke="rgba(139,0,0,0.25)" stroke-width="1"/>
+      <!-- iris outer ring -->
+      <circle cx="300" cy="140" r="90" fill="none" stroke="rgba(139,0,0,0.35)" stroke-width="1.5"/>
+      <!-- iris inner ring -->
+      <circle cx="300" cy="140" r="65" fill="rgba(139,0,0,0.08)" stroke="rgba(139,0,0,0.4)" stroke-width="1.2"/>
+      <!-- iris texture lines -->
+      <line x1="300" y1="75" x2="295" y2="85" stroke="rgba(139,0,0,0.2)" stroke-width="1"/>
+      <line x1="320" y1="77" x2="315" y2="87" stroke="rgba(139,0,0,0.2)" stroke-width="1"/>
+      <line x1="340" y1="83" x2="332" y2="92" stroke="rgba(139,0,0,0.2)" stroke-width="1"/>
+      <line x1="360" y1="95" x2="350" y2="102" stroke="rgba(139,0,0,0.2)" stroke-width="1"/>
+      <line x1="280" y1="76" x2="285" y2="86" stroke="rgba(139,0,0,0.2)" stroke-width="1"/>
+      <line x1="260" y1="80" x2="267" y2="90" stroke="rgba(139,0,0,0.2)" stroke-width="1"/>
+      <line x1="240" y1="88" x2="249" y2="97" stroke="rgba(139,0,0,0.2)" stroke-width="1"/>
+      <!-- pupil -->
+      <circle cx="300" cy="140" r="38" fill="rgba(61,0,0,0.22)" stroke="rgba(139,0,0,0.5)" stroke-width="1.5"/>
+      <!-- pupil core -->
+      <circle cx="300" cy="140" r="20" fill="rgba(100,0,0,0.3)"/>
+      <!-- glint — subtle -->
+      <circle cx="315" cy="125" r="6" fill="rgba(196,168,130,0.3)"/>
+      <circle cx="321" cy="120" r="2.5" fill="rgba(196,168,130,0.4)"/>
+      <!-- slow rotating iris ring -->
+      <circle cx="300" cy="140" r="52" fill="none" stroke="rgba(139,0,0,0.2)" stroke-width="0.8" stroke-dasharray="4 10"
+              style="transform-origin:300px 140px;animation:irisRotate 25s linear infinite;"/>
+    </svg>
+  </div>
+
+  <!-- GHOST EYES LAYER -->
+  <div class="ep-eyes-layer" id="epEyesLayer"></div>
+
+  <!-- SCATTERED CASE FILES -->
+  <div class="ep-case-scatter" id="epCaseScatter"></div>
+
+  <!-- KNIFE   always present, barely visible -->
+  <svg class="ep-knife-overlay" id="epKnife" width="90" height="220" viewBox="0 0 90 220">
+    <path d="M42 6 L50 6 L55 145 L42 145 Z" fill="rgba(196,168,130,0.12)" stroke="rgba(196,168,130,0.2)" stroke-width="0.5"/>
+    <path d="M42 6 L50 6 L46 70 Z" fill="rgba(196,168,130,0.22)"/>
+    <rect x="36" y="145" width="18" height="42" rx="2" fill="rgba(139,0,0,0.14)" stroke="rgba(139,0,0,0.2)" stroke-width="0.5"/>
+    <line x1="42" y1="6" x2="54" y2="130" stroke="rgba(196,168,130,0.12)" stroke-width="0.5"/>
+    <path d="M30 220 Q26 192 28 168 L26 108 Q26 94 34 94 Q42 94 42 108 L42 145 Q46 130 46 108 L46 88 Q46 74 54 74 Q62 74 62 88 L62 122 Q66 108 70 96 Q74 84 82 88 Q90 92 86 106 L70 165 Q72 180 68 220 Z" fill="rgba(61,0,0,0.2)" stroke="rgba(139,0,0,0.14)" stroke-width="0.5"/>
+  </svg>
+
+  <!-- CCTV UPGRADED -->
+  <div class="ep-cctv" id="epCctv">
+    <div class="ep-cctv-header"><span class="ep-rec"></span> CAM_04 · SECTOR_7B</div>
+    <div class="ep-timestamp" id="epTimestamp">23:14:07</div>
+    <div class="ep-cctv-meta">ABU DHABI GRID · FEED ACTIVE</div>
+    <div class="ep-cctv-meta" id="epCctvCase" style="color:rgba(139,0,0,0.7);margin-top:.3rem;">CASE_001 · MONITORING</div>
+  </div>
+
+  <div style="max-width:1300px;width:100%;position:relative;z-index:4;">
+    <p class="section-label reveal">Season One</p>
+
+
+
+    <div class="ep-grid reveal" id="epGrid">
+
+      <div class="ep-item" data-ep="1" id="ep1" style="--td:0.0s;">
+        <div class="ep-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8B0000" stroke-width="1.5">
+            <path d="M12 3 C7 3 3 7 3 12 S7 21 12 21 S21 17 21 12 S17 3 12 3"/>
+            <path d="M12 8 L12 13 L15 15" stroke="#C4A882" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="ep-num-label">EP 01</div>
+          <div class="ep-title">It Begins</div>
+          <div class="ep-teaser">A nightmare too precise to be coincidence</div>
+        </div>
+      </div>
+
+      <div class="ep-item" data-ep="2" id="ep2" style="--td:1.1s;">
+        <div class="ep-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8B0000" stroke-width="1.5">
+            <path d="M4 12 Q8 6 12 12 Q16 18 20 12"/>
+            <circle cx="12" cy="12" r="2" fill="#8B0000" opacity="0.6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="ep-num-label">EP 02</div>
+          <div class="ep-title">It Returns</div>
+          <div class="ep-teaser">Fear turns into curiosity</div>
+        </div>
+      </div>
+
+      <div class="ep-item" data-ep="3" id="ep3" style="--td:2.2s;">
+        <div class="ep-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8B0000" stroke-width="1.5">
+            <circle cx="6" cy="6" r="2" fill="#8B0000" opacity="0.5"/>
+            <circle cx="18" cy="6" r="2" fill="#8B0000" opacity="0.5"/>
+            <circle cx="12" cy="18" r="2" fill="#8B0000" opacity="0.5"/>
+            <line x1="6" y1="6" x2="18" y2="6" stroke="#C4A882" stroke-width="1" opacity="0.6"/>
+            <line x1="18" y1="6" x2="12" y2="18" stroke="#C4A882" stroke-width="1" opacity="0.6"/>
+            <line x1="12" y1="18" x2="6" y2="6" stroke="#C4A882" stroke-width="1" opacity="0.6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="ep-num-label">EP 03</div>
+          <div class="ep-title">It Connects</div>
+          <div class="ep-teaser">Every victim has a past. Nothing about this is random.</div>
+        </div>
+      </div>
+
+      <div class="ep-item" data-ep="4" id="ep4" style="--td:3.3000000000000003s;">
+        <div class="ep-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8B0000" stroke-width="1.5">
+            <path d="M12 4 L12 12 L18 16"/>
+            <circle cx="12" cy="12" r="8" stroke="#8B0000" stroke-width="1" opacity="0.4"/>
+            <circle cx="12" cy="12" r="4" stroke="#C4A882" stroke-width="1" opacity="0.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="ep-num-label">EP 04</div>
+          <div class="ep-title">It Deepens</div>
+          <div class="ep-teaser">Control becomes obsession. The gaps start to show.</div>
+        </div>
+      </div>
+
+      <div class="ep-item" data-ep="5" id="ep5" style="--td:4.4s;">
+        <div class="ep-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8B0000" stroke-width="1.5">
+            <path d="M12 4 L20 20 L12 16 L4 20 Z" fill="rgba(139,0,0,0.1)"/>
+            <line x1="12" y1="4" x2="12" y2="14" stroke="#C4A882" stroke-width="1.5" opacity="0.7"/>
+            <circle cx="12" cy="16" r="1.5" fill="#C4A882" opacity="0.7"/>
+          </svg>
+        </div>
+        <div>
+          <div class="ep-num-label">EP 05</div>
+          <div class="ep-title">It Breaks</div>
+          <div class="ep-teaser">The pattern turns personal</div>
+        </div>
+      </div>
+
+      <div class="ep-item" data-ep="6" id="ep6" style="--td:5.5s;">
+        <div class="ep-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8B0000" stroke-width="1.5">
+            <path d="M4 8 L10 8 L8 12 L14 12 L12 16 L18 16" stroke="#C4A882" stroke-width="1.5" fill="none" opacity="0.8"/>
+            <line x1="4" y1="20" x2="20" y2="4" stroke="#8B0000" stroke-width="0.5" opacity="0.3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="ep-num-label">EP 06</div>
+          <div class="ep-title">It Unravels</div>
+          <div class="ep-teaser">The gaps stop feeling accidental</div>
+        </div>
+      </div>
+
+      <div class="ep-item" data-ep="7" id="ep7" style="--td:6.6000000000000005s;">
+        <div class="ep-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8B0000" stroke-width="1.5">
+            <circle cx="12" cy="12" r="8" opacity="0.3"/>
+            <path d="M8 8 Q12 12 16 8 Q20 12 16 16 Q12 20 8 16 Q4 12 8 8" stroke="#8B0000" stroke-width="1" fill="rgba(139,0,0,0.08)"/>
+            <circle cx="12" cy="12" r="2" fill="#8B0000" opacity="0.6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="ep-num-label">EP 07</div>
+          <div class="ep-title">It Blurs</div>
+          <div class="ep-teaser">Observation and participation begin to collapse</div>
+        </div>
+      </div>
+
+      <div class="ep-item" data-ep="8" id="ep8" style="--td:7.700000000000001s;">
+        <div class="ep-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8B0000" stroke-width="1.5">
+            <path d="M12 4 C6 4 4 8 4 12 C4 18 8 20 12 20 C16 20 20 18 20 12 C20 8 18 4 12 4Z" fill="rgba(139,0,0,0.15)"/>
+            <path d="M9 9 Q12 7 15 9 Q17 12 15 15 Q12 17 9 15 Q7 12 9 9Z" stroke="#C4A882" stroke-width="1" fill="rgba(196,168,130,0.08)" opacity="0.7"/>
+            <circle cx="12" cy="12" r="2.5" fill="#8B0000" opacity="0.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="ep-num-label">EP 08</div>
+          <div class="ep-title">It Consumes</div>
+          <div class="ep-teaser">She can no longer trust herself</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SUSTAINABILITY -->
+<section id="sustainability">
+
+  <!-- Ghost text fragments — floating AROUND the cards, not behind -->
+  <div class="sustain-ghost-text" id="sustainGhostText">
+    <span class="sgt" style="left:2%;top:12%;font-size:1rem;animation-duration:6s,9s;animation-delay:0s,0s;">WHO IS SHE</span>
+    <span class="sgt" style="left:40%;top:5%;font-size:.85rem;animation-duration:8s,12s;animation-delay:2s,1s;">WHAT IS SHE</span>
+    <span class="sgt" style="left:72%;top:10%;font-size:.9rem;animation-duration:7s,10s;animation-delay:1s,2s;">SYSTEM ERROR</span>
+    <span class="sgt" style="left:5%;top:88%;font-size:.8rem;animation-duration:9s,14s;animation-delay:3s,0.5s;">UNDEFINED</span>
+    <span class="sgt" style="left:42%;top:92%;font-size:.95rem;animation-duration:6s,11s;animation-delay:4s,3s;">UNKNOWN</span>
+    <span class="sgt" style="left:76%;top:85%;font-size:.85rem;animation-duration:8s,13s;animation-delay:1.5s,2s;">SUBJECT: ?</span>
+    <span class="sgt" style="left:18%;top:95%;font-size:.75rem;animation-duration:10s,16s;animation-delay:5s,1s;">IDENTITY: COLLAPSED</span>
+    <span class="sgt" style="left:60%;top:3%;font-size:.8rem;animation-duration:7s,11s;animation-delay:2.5s,4s;">FILE: CORRUPTED</span>
+  </div>
+
+  <!-- Eye fragments layer -->
+  <div class="sustain-eyes" id="sustainEyes"></div>
+
+  <!-- Signal line SVG -->
+  <svg class="sustain-signal" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:2;pointer-events:none;" viewBox="0 0 1300 600" preserveAspectRatio="xMidYMid meet">
+    <line x1="220" y1="300" x2="650" y2="300" stroke="rgba(139,0,0,0.15)" stroke-width="1" stroke-dasharray="4 8">
+      <animate attributeName="stroke-dashoffset" values="0;-48" dur="2s" repeatCount="indefinite"/>
+    </line>
+    <line x1="650" y1="300" x2="1080" y2="300" stroke="rgba(139,0,0,0.08)" stroke-width="1" stroke-dasharray="3 12">
+      <animate attributeName="stroke-dashoffset" values="0;-60" dur="3.5s" repeatCount="indefinite"/>
+    </line>
+    <circle cx="220" cy="300" r="3" fill="rgba(139,0,0,0.2)">
+      <animate attributeName="opacity" values="0.2;0.6;0.2" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="650" cy="300" r="3" fill="rgba(139,0,0,0.15)">
+      <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1080" cy="300" r="2" fill="rgba(139,0,0,0.08)">
+      <animate attributeName="opacity" values="0;0.3;0" dur="4s" repeatCount="indefinite"/>
+    </circle>
+  </svg>
+
+  <div style="max-width:1300px;width:100%;position:relative;z-index:3;">
+    <p class="section-label reveal">The Story Beyond</p>
+    <div class="sustain-grid">
+
+      <div class="sustain-card reveal reveal-delay-1" data-card="s1">
+        <svg class="sustain-icon" viewBox="0 0 72 72" fill="none">
+          <circle cx="36" cy="28" r="14" stroke="#8B0000" stroke-width="1.5" fill="rgba(139,0,0,0.06)"/>
+          <path d="M18 60 Q18 46 36 46 Q54 46 54 60" stroke="#8B0000" stroke-width="1.5" fill="none"/>
+          <path d="M28 24 Q36 18 44 24" stroke="#C4A882" stroke-width="1" fill="none" opacity="0.6"/>
+          <circle cx="32" cy="28" r="2" fill="#C4A882" opacity="0.6"/>
+          <circle cx="40" cy="28" r="2" fill="#C4A882" opacity="0.6"/>
+          <path d="M32 33 Q36 37 40 33" stroke="#8B0000" stroke-width="1" fill="none" opacity="0.5"/>
+          <path d="M24 46 L20 56 M48 46 L52 56" stroke="rgba(139,0,0,0.3)" stroke-width="1" stroke-dasharray="2 3"/>
+          <circle cx="36" cy="20" r="3" fill="rgba(139,0,0,0.2)" stroke="#8B0000" stroke-width="0.5"/>
+          <text x="36" y="68" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#8B0000" letter-spacing="2" opacity="0.7">WHO IS SHE?</text>
+        </svg>
+        <div class="season-num">Season 01</div>
+        <h3>Who Is She?</h3>
+        <p>Witness, weapon, or victim? 8 episodes of psychological unraveling. The question is never answered. It deepens.</p>
+      </div>
+
+      <div class="sustain-card reveal reveal-delay-2" data-card="s2">
+        <svg class="sustain-icon" viewBox="0 0 72 72" fill="none">
+          <circle cx="26" cy="28" r="10" stroke="#8B0000" stroke-width="1.5" fill="rgba(139,0,0,0.06)"/>
+          <circle cx="46" cy="28" r="10" stroke="#C4A882" stroke-width="1.5" fill="rgba(196,168,130,0.06)"/>
+          <path d="M14 56 Q14 44 26 44 Q38 44 38 56" stroke="#8B0000" stroke-width="1" fill="none" opacity="0.6"/>
+          <path d="M34 56 Q34 44 46 44 Q58 44 58 56" stroke="#C4A882" stroke-width="1" fill="none" opacity="0.6"/>
+          <line x1="36" y1="16" x2="36" y2="40" stroke="rgba(139,0,0,0.3)" stroke-width="1" stroke-dasharray="2 3"/>
+          <path d="M30 28 L36 24 L42 28" stroke="#C4A882" stroke-width="1" fill="none" opacity="0.5"/>
+          <text x="36" y="68" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#8B0000" letter-spacing="2" opacity="0.7">WHAT IS SHE?</text>
+        </svg>
+        <div class="season-num">Season 02</div>
+        <h3>What Is She?</h3>
+        <p>What begins as "is she seeing the future?" becomes something far more dangerous   forcing her to question whether she is being guided, or manipulated.</p>
+      </div>
+
+      <div class="sustain-card reveal reveal-delay-3" data-card="s3">
+        <svg class="sustain-icon" viewBox="0 0 72 72" fill="none">
+          <rect x="12" y="36" width="48" height="24" rx="1" stroke="#8B0000" stroke-width="1.5" fill="rgba(139,0,0,0.06)"/>
+          <path d="M12 36 L36 18 L60 36" stroke="#8B0000" stroke-width="1.5" fill="none"/>
+          <rect x="28" y="44" width="16" height="16" stroke="#C4A882" stroke-width="1" fill="rgba(196,168,130,0.08)"/>
+          <line x1="36" y1="18" x2="36" y2="26" stroke="#C4A882" stroke-width="2" opacity="0.6"/>
+          <circle cx="36" cy="14" r="4" stroke="#8B0000" stroke-width="1" fill="rgba(139,0,0,0.1)"/>
+          <line x1="16" y1="36" x2="16" y2="52" stroke="rgba(139,0,0,0.3)" stroke-width="1"/>
+          <line x1="56" y1="36" x2="56" y2="52" stroke="rgba(139,0,0,0.3)" stroke-width="1"/>
+          <text x="36" y="68" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#8B0000" letter-spacing="2" opacity="0.7">BEYOND</text>
+        </svg>
+        <div class="season-num">Beyond</div>
+        <h3>Systems of Justice</h3>
+        <p>Each season: new cases, new moral dilemmas, expanding stakes. The deeper she goes, the more the line between observer and participant collapses.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section id="audience">
+  <div style="max-width:1300px;width:100%">
+    <p class="section-label reveal">The Audience</p>
+    <div class="audience-split">
+
+      <div class="audience-col reveal">
+        <h3>Who Watches</h3>
+        <div class="stat-row">
+          <svg class="stat-icon" viewBox="0 0 48 48" fill="none">
+            <circle cx="18" cy="16" r="8" stroke="#C4A882" stroke-width="1.5" fill="rgba(196,168,130,0.08)"/>
+            <path d="M6 42 Q6 30 18 30 Q30 30 30 42" stroke="#C4A882" stroke-width="1.5" fill="none"/>
+            <circle cx="32" cy="18" r="6" stroke="#8B0000" stroke-width="1.5" fill="rgba(139,0,0,0.08)"/>
+            <path d="M26 42 Q26 32 32 32 Q42 32 42 42" stroke="#8B0000" stroke-width="1" fill="none" opacity="0.6"/>
+          </svg>
+          <div class="stat-text-wrap">
+            <span class="stat-num">18–35</span>
+            <span class="stat-desc">Young adults drawn to character-driven psychological drama</span>
+          </div>
+        </div>
+        <div class="stat-row">
+          <svg class="stat-icon" viewBox="0 0 48 48" fill="none">
+            <rect x="6" y="10" width="36" height="28" rx="3" stroke="#C4A882" stroke-width="1.5" fill="rgba(196,168,130,0.06)"/>
+            <path d="M14 22 L20 28 L34 16" stroke="#8B0000" stroke-width="2" fill="none" opacity="0.8"/>
+            <circle cx="38" cy="10" r="6" fill="#8B0000" opacity="0.7"/>
+            <path d="M35 10 L37 12 L41 8" stroke="white" stroke-width="1.5" fill="none"/>
+          </svg>
+          <div class="stat-text-wrap">
+            <span class="stat-num">OSN+</span>
+            <span class="stat-desc">Regional MENASA platform   exactly who this story is made for</span>
+          </div>
+        </div>
+        <div class="platform-tags">
+          <span class="platform-tag">
+            <svg viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="14" height="14" rx="2" stroke="#C4A882" stroke-width="1.2"/><path d="M6 9 L8 11 L12 7" stroke="#8B0000" stroke-width="1.2" fill="none"/></svg>
+            OSN+
+          </span>
+          <span class="platform-tag">
+            <svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="#C4A882" stroke-width="1.2"/><path d="M6 9 L12 9 M9 6 L9 12" stroke="#8B0000" stroke-width="1.2"/></svg>
+            Netflix MENA
+          </span>
+          <span class="platform-tag">
+            <svg viewBox="0 0 18 18" fill="none"><path d="M4 4 L14 4 L14 14 L4 14 Z" stroke="#C4A882" stroke-width="1.2" fill="none"/><path d="M4 9 L14 9" stroke="#8B0000" stroke-width="1"/><path d="M9 4 L9 14" stroke="#8B0000" stroke-width="1"/></svg>
+            Shahid
+          </span>
+        </div>
+      </div>
+
+      <div class="audience-col reveal reveal-delay-2">
+        <h3>How We Stand Out</h3>
+        <div class="comp-item">
+          <span class="comp-vs">vs.</span>
+          <span class="comp-text"><span class="comp-title">Medium / Signal</span> those shows use the supernatural as a tool. We use it to destabilize identity.</span>
+        </div>
+        <div class="comp-item">
+          <span class="comp-vs">vs.</span>
+          <span class="comp-text"><span class="comp-title">Paranormal (Egypt)</span> regional thriller without Emirati cultural specificity. Silence, reputation, mental health stigma   these are ours.</span>
+        </div>
+        <div class="comp-item">
+          <span class="comp-vs">+</span>
+          <span class="comp-text">Abu Dhabi as a fully realized character   not a backdrop, but the condition that makes Sarah's isolation possible.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOOK   untouched -->
+<section id="hook">
+  <div class="hook-bg-text">WITNESS</div>
+  <p class="hook-quote reveal">
+    What if the most dangerous place in a thriller<br>
+    wasn't a dark alleyway<br>
+    but a <span>woman's own mind?</span>
+  </p>
+  <div class="hook-cta reveal reveal-delay-2">
+    <p class="hook-line">THE SPECTATOR WITHIN</p>
+    <p class="hook-line" style="color:var(--ash);font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1rem;letter-spacing:.1em;">8 episodes · Abu Dhabi · Meera Alzaabi</p>
+  </div>
+</section>
+
+<script>
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+function animateRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animateRing);}
+animateRing();
+document.querySelectorAll('a,button,.ep-item,.world-block,.sustain-card,.nav-dot,.char-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.width='14px';cursor.style.height='14px';ring.style.width='50px';ring.style.height='50px';ring.style.borderColor='rgba(139,0,0,0.7)';});
+  el.addEventListener('mouseleave',()=>{cursor.style.width='8px';cursor.style.height='8px';ring.style.width='32px';ring.style.height='32px';ring.style.borderColor='rgba(139,0,0,0.4)';});
+});
+
+window.addEventListener('scroll',()=>{
+  const total=document.body.scrollHeight-window.innerHeight;
+  document.getElementById('progress-bar').style.width=(window.scrollY/total*100)+'%';
+});
+
+const sections=document.querySelectorAll('section');
+const dots=document.querySelectorAll('.nav-dot');
+dots.forEach(d=>d.addEventListener('click',()=>document.getElementById(d.dataset.section).scrollIntoView({behavior:'smooth'})));
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){dots.forEach(d=>d.classList.remove('active'));const a=document.querySelector('[data-section="'+e.target.id+'"]');if(a)a.classList.add('active');}
+  });
+},{threshold:0.4});
+sections.forEach(s=>io.observe(s));
+
+const revealObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealObs.unobserve(e.target);}});},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+
+// Logline particles
+const pc = document.getElementById('loglineParticles');
+if(pc){
+  for(let i=0;i<18;i++){
+    const p=document.createElement('div');
+    p.className='lp';
+    const sz=Math.random()*3+1;
+    p.style.cssText=`
+      width:${sz}px;height:${sz}px;
+      left:${Math.random()*100}%;
+      bottom:${Math.random()*30}%;
+      animation-duration:${8+Math.random()*12}s;
+      animation-delay:${Math.random()*10}s;
+      opacity:0;
+    `;
+    pc.appendChild(p);
+  }
+}
+
+// EPISODES   ghost eyes, case scatter, CCTV clock, knife + all effects
+(function(){
+  // Ghost distorted eyes
+  const eyeLayer = document.getElementById('epEyesLayer');
+  if(eyeLayer){
+    for(let i=0;i<9;i++){
+      const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+      const w = 60 + Math.random()*120;
+      const h = w * (0.3 + Math.random()*0.25);
+      const x = Math.random()*92;
+      const y = Math.random()*90;
+      const scaleX = 0.6 + Math.random()*1.4;
+      const scaleY = 0.5 + Math.random()*0.8;
+      const eo = (0.04 + Math.random()*0.09).toFixed(3);
+      const dur = 5 + Math.random()*9;
+      const delay = Math.random()*8;
+      svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+      svg.setAttribute('width',w);
+      svg.setAttribute('height',h);
+      svg.style.cssText=`position:absolute;left:${x}%;top:${y}%;--eo:${eo};animation-duration:${dur}s;animation-delay:${delay}s;transform:scaleX(${scaleX.toFixed(2)}) scaleY(${scaleY.toFixed(2)});`;
+      svg.className.baseVal='ep-ghost-eye';
+      const hw=w/2, hh=h/2;
+      // outer eye shape
+      const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+      path.setAttribute('d',`M0 ${hh} Q${hw*0.5} 0 ${hw} ${hh*0.4} Q${hw*1.5} ${hh*0.8} ${w} ${hh} Q${hw*1.5} ${h} ${hw} ${h*0.8} Q${hw*0.5} ${h} 0 ${hh}Z`);
+      path.setAttribute('fill','none');
+      path.setAttribute('stroke','rgba(139,0,0,0.5)');
+      path.setAttribute('stroke-width','0.8');
+      svg.appendChild(path);
+      // iris
+      const iris=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+      iris.setAttribute('cx',hw); iris.setAttribute('cy',hh);
+      iris.setAttribute('rx',hh*0.7); iris.setAttribute('ry',hh*0.6);
+      iris.setAttribute('fill','none');
+      iris.setAttribute('stroke','rgba(139,0,0,0.4)');
+      iris.setAttribute('stroke-width','0.6');
+      svg.appendChild(iris);
+      // pupil
+      const pupil=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+      pupil.setAttribute('cx',hw); pupil.setAttribute('cy',hh);
+      pupil.setAttribute('rx',hh*0.25); pupil.setAttribute('ry',hh*0.3);
+      pupil.setAttribute('fill','rgba(139,0,0,0.25)');
+      svg.appendChild(pupil);
+      eyeLayer.appendChild(svg);
+    }
+  }
+
+  // Scattered case file texts
+  const scatter = document.getElementById('epCaseScatter');
+  const caseLines = [
+    'CASE_014 · STATUS: CLOSED · EVIDENCE: MISSING',
+    'CASE_027 · SUBJECT: UNKNOWN · FILE: CORRUPTED',
+    'CASE_031 · STATUS: [REDACTED] · SEALED',
+    'CASE_008 · WITNESS: NONE · LOCATION: UNKNOWN',
+    'CASE_019 · PERPETRATOR: UNIDENTIFIED',
+    'CASE_033 · CCTV: DELETED · TIME: 23:14',
+    'FILE_07 · CLASSIFICATION: RESTRICTED',
+    'SUBJECT · NAME: WITHHELD · AGE: 24',
+  ];
+  if(scatter){
+    caseLines.forEach((line,i)=>{
+      const div=document.createElement('div');
+      div.className='ep-case-file';
+      div.textContent=line;
+      const x=2+Math.random()*85;
+      const y=5+Math.random()*88;
+      const cr=(Math.random()-0.5)*8;
+      const dur=4+Math.random()*7;
+      const delay=Math.random()*10;
+      div.style.cssText=`left:${x}%;top:${y}%;--cr:${cr}deg;animation-duration:${dur}s;animation-delay:${delay}s;`;
+      scatter.appendChild(div);
+    });
+  }
+
+  // Live CCTV timestamp
+  function updateCctvTime(){
+    const d=new Date();
+    const hh=String(d.getHours()).padStart(2,'0');
+    const mm=String(d.getMinutes()).padStart(2,'0');
+    const ss=String(d.getSeconds()).padStart(2,'0');
+    const el=document.getElementById('epTimestamp');
+    if(el) el.textContent=`${hh}:${mm}:${ss}`;
+  }
+  setInterval(updateCctvTime, 1000);
+  updateCctvTime();
+
+})();
+
+// ENGINE   cinematic sequenced animation
+(function() {
+  // Spawn floating word fragments
+  const frags = document.getElementById('engFragments');
+  if (frags) {
+    const words = ['WHERE', 'WHO', 'WHY', 'TRUTH', 'GUILT', 'VISION', 'REAL', 'TIME', 'CRIME', 'HER'];
+    words.forEach((w, i) => {
+      const el = document.createElement('div');
+      el.className = 'eng-frag';
+      const x = 5 + Math.random() * 90;
+      const y = 5 + Math.random() * 90;
+      const dx = (Math.random() - 0.5) * 200;
+      const dy = (Math.random() - 0.5) * 200;
+      const dr = (Math.random() - 0.5) * 20;
+      const dur = 8 + Math.random() * 10;
+      const delay = Math.random() * 8;
+      el.textContent = w;
+      el.style.cssText = `left:${x}%;top:${y}%;--dx:${dx}px;--dy:${dy}px;--dr:${dr}deg;animation-duration:${dur}s;animation-delay:${delay}s;`;
+      frags.appendChild(el);
+    });
+  }
+
+  // Countdown timer
+  let timerSecs = 8 * 3600 + 47 * 60 + 23;
+  let timerInterval = null;
+  function formatTimer(s) {
+    const h = String(Math.floor(s/3600)).padStart(2,'0');
+    const m = String(Math.floor((s%3600)/60)).padStart(2,'0');
+    const sec = String(s%60).padStart(2,'0');
+    return `${h}:${m}:${sec}`;
+  }
+
+  // Sequence on scroll into view
+  let enginePlayed = false;
+  const engineObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !enginePlayed) {
+        enginePlayed = true;
+        const seq = [
+          { id:'el1', delay:300 },
+          { id:'el2', delay:1000 },
+          { id:'engTimer', delay:1800 },
+          { id:'el3', delay:2600 },
+          { id:'el4', delay:3400 },
+          { id:'el5', delay:4200 },
+          { id:'engCases', delay:4800 },
+          { id:'el6', delay:5600 },
+          { id:'engKnife', delay:6200 },
+          { id:'engHand', delay:6800 },
+        ];
+        seq.forEach(({id, delay}) => {
+          setTimeout(() => {
+            const el = document.getElementById(id);
+            if (el) el.classList.add('show');
+          }, delay);
+        });
+        // Start timer countdown after it appears
+        setTimeout(() => {
+          timerInterval = setInterval(() => {
+            timerSecs = Math.max(0, timerSecs - 1);
+            const d = document.getElementById('timerDisplay');
+            if (d) d.textContent = formatTimer(timerSecs);
+          }, 1000);
+        }, 2000);
+      }
+    });
+  }, { threshold: 0.25 });
+  const engineSec = document.getElementById('engine');
+  if (engineSec) engineObs.observe(engineSec);
+})();
+
+// EPISODES   interactive pattern + break
+(function(){
+  // AUTO SEQUENTIAL HIGHLIGHT — fires when section scrolls into view
+  let epAutoStarted = false;
+
+  function runEpSequence() {
+    if (epAutoStarted) return;
+    epAutoStarted = true;
+
+    // EP01 = 0s, EP02 = 3.5s, EP03 = 7s, EP04 = 10.5s
+    // EP05 break = 14s, stays 7s before EP06
+    // EP06 = 21s, EP07 = 25s, EP08 = 29s
+    // knife reveal = 31s, loop reset = 40s
+    const ep1=0, ep2=3500, ep3=7000, ep4=10500;
+    const breakAt=14000, breakDur=7000;
+    const ep6=21000, ep7=25000, ep8=29000;
+    const knifeAt=31000, resetAt=40000;
+
+    // EP01-04 — slow, methodical
+    [[1,ep1],[2,ep2],[3,ep3],[4,ep4]].forEach(([i,t]) => {
+      setTimeout(() => {
+        document.querySelectorAll('.ep-item').forEach(el => el.classList.remove('ep-glow'));
+        const el = document.getElementById('ep' + i);
+        if (el) el.classList.add('ep-glow');
+        const caseEl = document.getElementById('epCctvCase');
+        if (caseEl) caseEl.textContent = 'CASE_' + String(i).padStart(3,'0') + ' · MONITORING';
+      }, t);
+    });
+
+    // EP05 — glitch break, holds for 7 seconds
+    setTimeout(() => {
+      document.querySelectorAll('.ep-item').forEach(el => el.classList.remove('ep-glow'));
+      const ep5 = document.getElementById('ep5');
+      const grid = document.getElementById('epGrid');
+      const k = document.getElementById('epKnife');
+      const caseEl = document.getElementById('epCctvCase');
+
+      // glitch animation on ep5
+      if (ep5) {
+        ep5.classList.add('ep-glitching');
+        setTimeout(() => ep5.classList.remove('ep-glitching'), 900);
+        // triple flicker then stays glowing
+        setTimeout(() => ep5.classList.add('ep-glow'), 300);
+        setTimeout(() => ep5.classList.remove('ep-glow'), 700);
+        setTimeout(() => ep5.classList.add('ep-glow'), 1000);
+        setTimeout(() => ep5.classList.remove('ep-glow'), 1400);
+        setTimeout(() => ep5.classList.add('ep-glow'), 1700); // stays on
+      }
+
+      // grid flashes — 3 pulses over 2s
+      if (grid) {
+        const flash = (delay) => {
+          setTimeout(() => { grid.style.filter = 'brightness(2.2) contrast(1.8)'; }, delay);
+          setTimeout(() => { grid.style.filter = ''; }, delay + 120);
+        };
+        flash(0); flash(400); flash(900);
+      }
+
+      // knife creeps in
+      if (k) k.style.opacity = '0.3';
+      if (caseEl) caseEl.textContent = 'CASE_005 · [CORRUPTED]';
+
+      // hold at break — CCTV pulses corrupted message 3 times during hold
+      setTimeout(() => { if(caseEl) caseEl.textContent = 'CASE_005 · [REDACTED]'; }, 2000);
+      setTimeout(() => { if(caseEl) caseEl.textContent = 'CASE_005 · [CORRUPTED]'; }, 3500);
+      setTimeout(() => { if(caseEl) caseEl.textContent = 'CASE_005 · SUBJECT: ?'; }, 5500);
+
+    }, breakAt);
+
+    // EP06-08 — slower resume, 4s apart
+    [[6,ep6],[7,ep7],[8,ep8]].forEach(([i,t]) => {
+      setTimeout(() => {
+        document.querySelectorAll('.ep-item').forEach(el => el.classList.remove('ep-glow'));
+        const el = document.getElementById('ep' + i);
+        if (el) el.classList.add('ep-glow');
+        const caseEl = document.getElementById('epCctvCase');
+        if (caseEl) caseEl.textContent = 'CASE_' + String(i).padStart(3,'0') + ' · MONITORING';
+      }, t);
+    });
+
+    // Knife fully reveals at EP08
+    setTimeout(() => {
+      const k = document.getElementById('epKnife');
+      if (k) k.classList.add('show');
+      const caseEl = document.getElementById('epCctvCase');
+      if (caseEl) caseEl.textContent = 'CASE_008 · SUBJECT: HER';
+    }, knifeAt);
+
+    // Loop reset after 40s
+    setTimeout(() => {
+      epAutoStarted = false;
+      document.querySelectorAll('.ep-item').forEach(el => el.classList.remove('ep-glow'));
+      const k = document.getElementById('epKnife');
+      if (k) { k.classList.remove('show'); k.style.opacity = '0.06'; }
+      const caseEl = document.getElementById('epCctvCase');
+      if (caseEl) caseEl.textContent = 'CASE_001 · MONITORING';
+      setTimeout(runEpSequence, 4000);
+    }, resetAt);
+  }
+
+  // Trigger when episodes section enters view
+  const epSectionObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) runEpSequence();
+    });
+  }, { threshold: 0.3 });
+  const epSection = document.getElementById('episodes');
+  if (epSection) epSectionObs.observe(epSection);
+})();
+
+function selectChar(id){
+  document.querySelectorAll('.char-card').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.char-detail').forEach(d=>{d.classList.remove('active');d.style.display='none';});
+  document.querySelector('[data-char="'+id+'"]').classList.add('active');
+  const det=document.getElementById('detail-'+id);
+  det.style.display='grid';
+  setTimeout(()=>det.classList.add('active'),10);
+}
+
+// SUSTAINABILITY — eye fragments per card zone
+(function(){
+  const layer = document.getElementById('sustainEyes');
+  if(!layer) return;
+
+  // Card 1 zone: left — 1 single eye, clear
+  const eyes1 = [
+    {cx:18, cy:40, rx:120, ry:45, sx:1.0, sy:0.8, eo:0.06, dur:8, dl:0},
+  ];
+  // Card 2 zone: center — 2 overlapping eyes
+  const eyes2 = [
+    {cx:48, cy:35, rx:100, ry:38, sx:1.2, sy:0.7, eo:0.05, dur:9, dl:1},
+    {cx:52, cy:55, rx:90,  ry:35, sx:0.9, sy:0.9, eo:0.04, dur:7, dl:3},
+  ];
+  // Card 3 zone: right — distorted fragments
+  const eyes3 = [
+    {cx:78, cy:30, rx:80,  ry:25, sx:1.8, sy:0.5, eo:0.05, dur:6,  dl:2},
+    {cx:82, cy:60, rx:60,  ry:30, sx:0.7, sy:1.1, eo:0.035,dur:10, dl:4},
+    {cx:72, cy:50, rx:50,  ry:20, sx:2.2, sy:0.4, eo:0.03, dur:8,  dl:1},
+  ];
+
+  [...eyes1, ...eyes2, ...eyes3].forEach(cfg => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    const w = cfg.rx * 2, h = cfg.ry * 2;
+    svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+    svg.setAttribute('width', w); svg.setAttribute('height', h);
+    svg.style.cssText = `position:absolute;left:${cfg.cx}%;top:${cfg.cy}%;transform:translate(-50%,-50%) scaleX(${cfg.sx}) scaleY(${cfg.sy});--geo:${cfg.eo};animation-duration:${cfg.dur}s;animation-delay:${cfg.dl}s;`;
+    svg.className.baseVal = 'g-eye';
+    const hw = w/2, hh = h/2;
+    const almond = document.createElementNS('http://www.w3.org/2000/svg','path');
+    almond.setAttribute('d',`M0 ${hh} Q${hw*0.5} 0 ${hw} ${hh*0.4} Q${hw*1.5} ${h*0.85} ${w} ${hh} Q${hw*1.5} ${h} ${hw} ${h*0.85} Q${hw*0.5} ${h} 0 ${hh}Z`);
+    almond.setAttribute('fill','none');
+    almond.setAttribute('stroke','rgba(139,0,0,0.6)');
+    almond.setAttribute('stroke-width','1');
+    svg.appendChild(almond);
+    const iris = document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+    iris.setAttribute('cx',hw); iris.setAttribute('cy',hh);
+    iris.setAttribute('rx',hh*0.7); iris.setAttribute('ry',hh*0.65);
+    iris.setAttribute('fill','none');
+    iris.setAttribute('stroke','rgba(139,0,0,0.45)');
+    iris.setAttribute('stroke-width','0.8');
+    svg.appendChild(iris);
+    const pupil = document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+    pupil.setAttribute('cx',hw); pupil.setAttribute('cy',hh);
+    pupil.setAttribute('rx',hh*0.28); pupil.setAttribute('ry',hh*0.3);
+    pupil.setAttribute('fill','rgba(139,0,0,0.25)');
+    svg.appendChild(pupil);
+    layer.appendChild(svg);
+  });
+})();
+
+// GLOBAL WATCHING EYES — scattered across entire page
+(function(){
+  const layer = document.getElementById('globalEyes');
+  if(!layer) return;
+  // 22 ghost eyes spread across the page
+  const configs = [
+    {x:5,  y:8,  w:90,  sx:1.8, sy:0.6, eo:0.05, dur:7,  dl:0},
+    {x:88, y:12, w:70,  sx:0.9, sy:0.9, eo:0.04, dur:9,  dl:2},
+    {x:22, y:22, w:110, sx:2.2, sy:0.5, eo:0.06, dur:6,  dl:4},
+    {x:70, y:18, w:55,  sx:1.1, sy:1.2, eo:0.035,dur:11, dl:1},
+    {x:3,  y:45, w:80,  sx:1.6, sy:0.7, eo:0.05, dur:8,  dl:6},
+    {x:92, y:40, w:65,  sx:0.8, sy:1.0, eo:0.045,dur:7,  dl:3},
+    {x:45, y:35, w:120, sx:2.5, sy:0.45,eo:0.055,dur:10, dl:5},
+    {x:15, y:65, w:75,  sx:1.4, sy:0.8, eo:0.04, dur:9,  dl:2},
+    {x:80, y:60, w:95,  sx:1.0, sy:1.1, eo:0.05, dur:6,  dl:7},
+    {x:55, y:55, w:60,  sx:1.7, sy:0.6, eo:0.035,dur:12, dl:1},
+    {x:30, y:78, w:85,  sx:1.2, sy:0.9, eo:0.05, dur:8,  dl:4},
+    {x:68, y:75, w:100, sx:2.0, sy:0.5, eo:0.04, dur:7,  dl:6},
+    {x:10, y:88, w:70,  sx:1.5, sy:0.7, eo:0.045,dur:9,  dl:0},
+    {x:90, y:82, w:55,  sx:0.9, sy:1.3, eo:0.04, dur:11, dl:3},
+    {x:48, y:90, w:90,  sx:1.8, sy:0.6, eo:0.05, dur:7,  dl:5},
+    {x:25, y:50, w:65,  sx:1.3, sy:0.8, eo:0.04, dur:8,  dl:2},
+    {x:75, y:48, w:80,  sx:2.1, sy:0.55,eo:0.055,dur:6,  dl:7},
+    {x:60, y:28, w:50,  sx:1.0, sy:1.0, eo:0.035,dur:10, dl:4},
+    {x:38, y:70, w:105, sx:1.6, sy:0.65,eo:0.05, dur:9,  dl:1},
+    {x:85, y:92, w:60,  sx:0.8, sy:1.1, eo:0.04, dur:7,  dl:6},
+    {x:18, y:95, w:75,  sx:2.0, sy:0.5, eo:0.045,dur:8,  dl:3},
+    {x:52, y:10, w:88,  sx:1.4, sy:0.75,eo:0.05, dur:11, dl:5},
+  ];
+  configs.forEach(cfg => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    const h = cfg.w * 0.38;
+    svg.setAttribute('viewBox',`0 0 ${cfg.w} ${h}`);
+    svg.setAttribute('width', cfg.w);
+    svg.setAttribute('height', h);
+    svg.style.cssText = `position:absolute;left:${cfg.x}%;top:${cfg.y}%;--geo:${cfg.eo};transform:scaleX(${cfg.sx}) scaleY(${cfg.sy});animation-duration:${cfg.dur}s;animation-delay:${cfg.dl}s;`;
+    svg.className.baseVal = 'g-eye';
+    const hw = cfg.w/2, hh = h/2;
+    // outer almond
+    const almond = document.createElementNS('http://www.w3.org/2000/svg','path');
+    almond.setAttribute('d',`M0 ${hh} Q${hw*0.5} 0 ${hw} ${hh*0.5} Q${hw*1.5} ${h*0.9} ${cfg.w} ${hh} Q${hw*1.5} ${h} ${hw} ${h*0.85} Q${hw*0.5} ${h} 0 ${hh}Z`);
+    almond.setAttribute('fill','none');
+    almond.setAttribute('stroke','rgba(139,0,0,0.7)');
+    almond.setAttribute('stroke-width','0.8');
+    svg.appendChild(almond);
+    // iris ring
+    const iris = document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+    iris.setAttribute('cx',hw); iris.setAttribute('cy',hh);
+    iris.setAttribute('rx',hh*0.75); iris.setAttribute('ry',hh*0.7);
+    iris.setAttribute('fill','none');
+    iris.setAttribute('stroke','rgba(139,0,0,0.5)');
+    iris.setAttribute('stroke-width','0.6');
+    svg.appendChild(iris);
+    // pupil
+    const pupil = document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+    pupil.setAttribute('cx',hw); pupil.setAttribute('cy',hh);
+    pupil.setAttribute('rx',hh*0.28); pupil.setAttribute('ry',hh*0.32);
+    pupil.setAttribute('fill','rgba(139,0,0,0.3)');
+    svg.appendChild(pupil);
+    // inner glint
+    const glint = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    glint.setAttribute('cx', hw - hh*0.1);
+    glint.setAttribute('cy', hh - hh*0.15);
+    glint.setAttribute('r', hh*0.07);
+    glint.setAttribute('fill','rgba(196,168,130,0.4)');
+    svg.appendChild(glint);
+    layer.appendChild(svg);
+  });
+})();
+</script>
+</body>
+</html>
